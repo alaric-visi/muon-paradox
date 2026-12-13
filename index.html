@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Earth is flat (if you're a muon)</title>
+<meta name="description" content="An interactive 3D explainer of the cosmic-ray muon paradox in special relativity. In Earth's frame, fast muon clocks run slow (time dilation); in the muons' frame, the atmosphere and the whole Earth flatten into a pancake (length contraction). Both frames count the same number of muon lifetimes and predict the same survivors.">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>The Earth is flat <span>(if you're a muon)</span></h1>
+    <p>Real relativity, real numbers.</p>
+    <div class="topbtns">
+      <button class="tourbtn alt" id="stGo" aria-controls="st" aria-pressed="false" title="Show the trip on a spacetime diagram (D)"><span class="lg">Spacetime diagram</span><span class="sm">Diagram</span></button>
+      <button class="tourbtn alt" id="boardGo" aria-controls="board" aria-expanded="false" title="Test the alternatives to relativity (S)"><span class="lg">Other explanations?</span><span class="sm">Alternatives</span></button>
+      <button class="tourbtn" id="tourGo" title="A step-by-step proof (T)"><span class="lg">Take the tour</span><span class="sm">Tour</span></button>
+      <button class="tourbtn alt icon" id="helpGo" aria-haspopup="dialog" aria-label="Help and keyboard shortcuts (?)" title="Help and keyboard shortcuts (?)">?</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="view" id="view">
+      <div class="load" id="load">Loading the scene…</div>
+      <div class="hero" id="hero"><b id="heroN">÷ 1</b><span id="heroS">Lengths along the motion</span></div>
+      <div class="split" id="split"><span class="slab l">Earth's frame</span><button id="grip" aria-label="Drag to compare frames">⇔</button><span class="slab r">Muons' frame</span></div>
+    </div>
+    <div class="hud">
+      <div class="hrow">
+        <div class="glass title" id="titleCard">
+          <h2 id="fT">Earth's frame</h2>
+          <p id="fS">The atmosphere is its full 15 km deep. The muons' clocks run slow by γ, so they live long enough to reach the ground.</p>
+          <div class="chip">γ <b id="gv">15.8</b> at <b id="bv">0.998c</b></div>
+          <small class="sub" id="dv"></small>
+          <div class="math" id="mxG"></div>
+        </div>
+        <div class="glass inv" id="inv">
+          <small class="cap">The trip lasts</small>
+          <div class="invrow"><b id="invN">1.44</b><span>muon lifetimes</span></div>
+          <div id="invEq"></div>
+          <small class="invtag" id="invTag">Same in both frames</small>
+          <div class="math" id="mxI"></div>
+        </div>
+        <div class="sw">
+          <div class="glass seg big" role="group" aria-label="Reference frame" id="frames">
+            <button data-f="0" aria-pressed="true">Earth's frame</button>
+            <button data-f="1" aria-pressed="false">Muons' frame</button>
+            <button data-f="2" aria-pressed="false">Compare</button>
+          </div>
+          <div class="glass seg" role="group" aria-label="Camera" id="cams">
+            <button data-c="wide" aria-pressed="true" aria-label="Wide">Wide<kbd>1</kbd></button>
+            <button data-c="side" aria-pressed="false" aria-label="Side">Side<kbd>2</kbd></button>
+            <button data-c="rider" aria-pressed="false" aria-label="Ride along"><span class="lg">Ride along</span><span class="sm">Ride</span><kbd>3</kbd></button>
+            <button data-c="ground" aria-pressed="false" aria-label="From the ground"><span class="lg">From the ground</span><span class="sm">Ground</span><kbd>4</kbd></button>
+            <button data-c="seen" aria-pressed="false" aria-label="Muon's eye" title="What a muon would actually see, looking ahead (muons' frame)">Muon's eye<kbd>5</kbd></button>
+          </div>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="glass gauge" id="gauge">
+          Atmosphere<b id="gD">15.0 km</b>
+          <div class="col"><div class="air" id="gA"><div class="ticks" id="gT"></div></div><div class="mk" id="gM"></div></div>
+          Ground
+          <small class="reach" id="gR"></small>
+          <div class="math" id="mxA"></div>
+        </div>
+        <div class="glass flat" id="flat">
+          <span class="lab">Earth's shape</span>
+          <svg viewBox="-34 -34 68 68" aria-hidden="true">
+            <defs><radialGradient id="eGrad" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3fb6ff"/><stop offset=".55" stop-color="#123a73"/><stop offset="1" stop-color="#071428"/></radialGradient></defs>
+            <ellipse id="fE" rx="30" ry="30" fill="url(#eGrad)" stroke="#5ff2ff" stroke-opacity=".6"/>
+          </svg>
+          <b id="fR">1 : 1</b>
+          <span id="fD"></span>
+          <span class="cmp" id="fC">Round</span>
+          <div class="math" id="mxF"></div>
+          <button class="certbtn" id="certGo" title="Get your certificate of flatness (G)">Certificate</button>
+        </div>
+      </div>
+      <section class="glass tour" id="tour" aria-labelledby="tourH" hidden>
+        <div class="tourtop"><span id="tourN"></span><button id="tourX" aria-label="Exit the tour (Esc)">✕</button></div>
+        <h3 id="tourH"></h3>
+        <div class="tourbody" id="tourB" aria-live="polite"></div>
+        <div class="tournav"><button id="tourP">Back</button><div class="dots" id="tourD"></div><button id="tourF" class="pri">Next</button></div>
+      </section>
+      <div class="glass seencap" id="seenCap" hidden>
+        <b>What a muon would actually see, looking ahead.</b>
+        <span id="seenTxt"></span>
+      </div>
+      <section class="glass st" id="st" aria-labelledby="stH" hidden>
+        <div class="sthead"><h3 id="stH">Spacetime diagram</h3><button id="stInfo" aria-expanded="false" aria-controls="stHelp" aria-label="How to read the diagram" title="How to read it">?</button><button id="stX" aria-label="Close (D)">✕</button></div>
+        <div class="sthelp" id="stHelp" hidden>
+          <p>Time runs up, position along the motion runs across, scaled so light moves at 45°. The blue strip is the atmosphere: the space between the ground's and the top's worldlines. The cyan line is the muons, with a tick for each lifetime on their own clocks; orange dots are decays.</p>
+          <p>The dotted curve is every event exactly one muon lifetime after birth. It is the same curve in every frame. The dashed white and violet lines are what Earth and the muons call "now" at the moment the muons are born; they meet the ground clock at different readings. That is the relativity of simultaneity.</p>
+          <p>Flip frames and the whole picture undergoes a Lorentz transformation; with relativity off it is a Galilean shear instead. Click a muon in the 3D view to ring its event here.</p>
+        </div>
+        <canvas id="stC" role="img" aria-label="Spacetime diagram of the muons' trip through the atmosphere, drawn in the frame currently shown."></canvas>
+        <div class="stkey" aria-hidden="true"><span><i class="k-strip"></i>atmosphere</span><span><i class="k-mu"></i>muons (tick = 1 lifetime)</span><span><i class="k-dec"></i>decay</span><span><i class="k-hyp"></i>1 lifetime, any frame</span><span><i class="k-light"></i>light</span><span><i class="k-now"></i>Earth's / <i class="k-mnow"></i>muons' "now" at birth</span></div>
+      </section>
+      <section class="glass board" id="board" aria-labelledby="boardH" hidden>
+        <div class="boardhead"><h3 id="boardH">Could it be something else?</h3><span class="boardsub">Each suspect is one knob on Newton's sum. Tune it until Frisch &amp; Smith's mountain count fits, then see what else it breaks. The scene runs the suspect's rules as you drag.</span><button id="boardX" aria-label="Close (Esc)">✕</button></div>
+        <div class="boardgrid" id="boardB">
+          <div class="bcol">
+            <div class="sus" role="group" aria-label="Suspects" id="susTabs">
+              <button data-s="speed" aria-pressed="false">Faster muons</button>
+              <button data-s="distance" aria-pressed="false">Shorter distances</button>
+              <button data-s="lifetime" aria-pressed="false">Longer lifetime</button>
+              <button data-s="relativity" aria-pressed="false">Relativity</button>
+            </div>
+            <p class="claim" id="susClaim"></p>
+            <label class="lever" id="susLever"><span id="susLn">Speed ×</span><input id="susK" type="range" min="0" max="1.6" step="0.001" value="0" aria-label="Fudge factor"><output id="susKo">1.00</output></label>
+          </div>
+          <ul class="checks bcol" id="susChecks" aria-label="Measurements"></ul>
+          <div class="bcol">
+            <p class="verdict" id="susVerdict" aria-live="polite"></p>
+            <p class="src">Frisch &amp; Smith, <i>Am. J. Phys.</i> 31, 342 (1963). Bailey et al., <i>Nature</i> 268, 301 (1977). Simplified: one speed (0.995c) for the mountain muons; the original analysis also allows for energy lost on the way down.</p>
+            <button id="boardTour" class="inline" hidden>← Back to the tour</button>
+          </div>
+        </div>
+      </section>
+      <div class="bot">
+        <div class="glass clocks" id="clocks">
+          <div class="clk" id="cE"><svg viewBox="-25 -25 50 50" id="dE"></svg><div><small id="cEl">Earth clock</small><b id="tE">0.0 μs</b><small class="sub" id="tEs"></small><div class="math" id="mxE"></div></div></div>
+          <div class="clk"><svg viewBox="-25 -25 50 50" id="dM"></svg><div><small>Muon clock</small><b id="tM">0.00 μs</b><small class="sub" id="tMs"></small><div class="math" id="mxM"></div></div></div>
+          <label class="scrub"><span>Run</span><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Run timeline: drag to scrub through the muons' trip"></label>
+        </div>
+        <div class="glass dock">
+          <button id="play" aria-label="Pause">❚❚</button>
+          <button id="again">Replay</button>
+          <label>Energy<input id="spd" type="range" min="0" max="3" step="0.001" list="presets" aria-label="Muon energy"><output id="bo">1.67 GeV</output></label>
+          <datalist id="presets"><option value="0.2231" label="0.998c"></option><option value="0.6021" label="4 GeV"></option><option value="3" label="1 TeV"></option></datalist>
+          <button id="rel" class="rel" aria-pressed="true">Relativity on</button>
+          <button id="mth" class="tog" aria-pressed="false" title="Show the formulas behind each readout (M)">Maths</button>
+          <button id="snd" class="tog" aria-pressed="false" title="Sound effects">Sound</button>
+        </div>
+        <div class="glass cnt" id="counts">
+          <div><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4" fill="var(--mu)"/></svg>Flying<b id="nF">150</b></div>
+          <div><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5L1.3-1.3 5.5 0 1.3 1.3 0 5.5-1.3 1.3-5.5 0-1.3-1.3Z" fill="var(--dec)"/></svg>Decayed<b id="nD">0</b></div>
+          <div><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4" fill="none" stroke="var(--land)" stroke-width="2"/></svg>Reached ground<b id="nL">0</b></div>
+          <div class="exp" id="nX"></div>
+          <div class="verdict" id="nV" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="acct">
+    <div>
+      <h3>Earth's account</h3>
+      <dl>
+        <dt>Distance</dt><dd>15.0 km</dd>
+        <dt>Trip time</dt><dd id="sT"></dd>
+        <dt>Muon lifetime, dilated (γτ)</dt><dd id="sL"></dd>
+        <dt>Trip, in muon lifetimes</dt><dd id="sN"></dd>
+        <dt>Expected survivors</dt><dd class="k" id="sR"></dd>
+      </dl>
+    </div>
+    <div>
+      <h3>The muons' account</h3>
+      <dl>
+        <dt>Distance, contracted (15 km ÷ γ)</dt><dd id="mD"></dd>
+        <dt>Trip time</dt><dd id="mT"></dd>
+        <dt>Muon lifetime (τ)</dt><dd>2.20 μs</dd>
+        <dt>Trip, in muon lifetimes</dt><dd id="mN"></dd>
+        <dt>Expected survivors</dt><dd class="k" id="mR"></dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Without relativity</h3>
+      <p>Relativity predicts</p><div class="bar"><div id="bR"></div></div>
+      <p>Newton predicts <b id="nR"></b> (a trip of <b id="nN"></b> lifetimes)</p><div class="bar"><div id="bN"></div></div>
+      <p>Detectors at sea level count muons all the time. Turn relativity off to see Newton's version.</p>
+    </div>
+  </section>
+  <p class="note">Press ? for help and all the shortcuts. Shortcuts: 5 shows the muon's-eye view, T takes the tour (arrow keys to step, Esc to leave), S tests the alternatives, D shows the spacetime diagram, F flips frame, C toggles compare, M shows the maths, H gives a clean view, 1 to 5 change camera, double-click flips frame, space plays or pauses. Drag to orbit and scroll to zoom; in Compare, drag the round handle. The energy slider runs from 1 GeV to 1 TeV, the range of real cosmic-ray muons (γ = E ÷ mc², with mc² = 105.7 MeV); the ticks mark the textbook 0.998c, a typical sea-level muon (about 4 GeV) and 1 TeV. A decaying muon splits into an electron (bright streak) and two neutrinos (faint violet). One turn of a dial is one muon mean lifetime (2.20 μs). The cyan ticks beside the altitude ruler mark how far a muon gets in each lifetime. Both frames show the same 150 muons with the same random decay times; in Compare, one muon is ringed in both halves. Not to scale: the atmosphere is drawn hundreds of times thicker than it is relative to the Earth. In the muons' frame, Earth's clocks run slow too, yet the ground clock still reads the right time when the muons land: in that frame, Earth's clocks were never synchronised, and the ground clock was already ahead by βH/c when the muons were born (the relativity of simultaneity).</p>
+</div>
+<div id="sr" class="vh" aria-live="polite" aria-atomic="true"></div>
+<dialog id="help" aria-labelledby="helpH">
+  <div class="helphead"><h2 id="helpH">Help and shortcuts</h2><button id="helpX" aria-label="Close">✕</button></div>
+  <p>The muons are made about 15 km up and live only 2.2 μs, yet many reach the ground. Flip between Earth's frame (their clocks run slow) and the muons' frame (the atmosphere, and the whole Earth, is squashed flat). Both give the same answer.</p>
+  <table>
+    <tbody>
+      <tr><th><kbd>F</kbd></th><td>Flip between Earth's frame and the muons' frame</td></tr>
+      <tr><th><kbd>C</kbd></th><td>Compare both frames side by side (drag the round handle)</td></tr>
+      <tr><th><kbd>1</kbd>–<kbd>5</kbd></th><td>Cameras: wide, side, ride along, from the ground, muon's eye</td></tr>
+      <tr><th><kbd>Space</kbd></th><td>Play or pause</td></tr>
+      <tr><th><kbd>M</kbd></th><td>Show the maths behind each readout</td></tr>
+      <tr><th><kbd>D</kbd></th><td>Spacetime diagram</td></tr>
+      <tr><th><kbd>S</kbd></th><td>Test the other explanations</td></tr>
+      <tr><th><kbd>T</kbd></th><td>Take the tour (<kbd>←</kbd> <kbd>→</kbd> to step)</td></tr>
+      <tr><th><kbd>G</kbd></th><td>Get a certificate of flatness (valid for muons only)</td></tr>
+      <tr><th><kbd>H</kbd></th><td>Clean view: hide the secondary panels</td></tr>
+      <tr><th><kbd>Esc</kbd></th><td>Close whatever is open</td></tr>
+      <tr><th><kbd>?</kbd></th><td>This help</td></tr>
+    </tbody>
+  </table>
+  <fieldset class="quality" id="quality">
+    <legend>Graphics quality</legend>
+    <label><input type="radio" name="q" value="auto" checked> Auto <small>adjusts resolution to keep it smooth</small></label>
+    <label><input type="radio" name="q" value="high"> High <small>full resolution, everything on</small></label>
+    <label><input type="radio" name="q" value="low"> Low <small>lower resolution, no glow; for older machines</small></label>
+  </fieldset>
+  <p><b>Mouse and touch:</b> drag to orbit, scroll or pinch to zoom, double-click or double-tap the scene to flip frames, click a muon to ring it. The Run slider under the clocks scrubs through the trip.</p>
+</dialog>
+<dialog id="cert" aria-labelledby="certH">
+  <div class="helphead"><h2 id="certH">Certificate of flatness</h2><button id="certX" aria-label="Close">✕</button></div>
+  <img id="certImg" alt="">
+  <div class="certbtns"><button id="certDl" class="pri">Download PNG</button><button id="certShare" hidden>Share…</button></div>
+  <p class="certnote">Made at the current muon energy. Try 1 TeV for the flattest Earth.</p>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
